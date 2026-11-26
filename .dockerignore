@@ -1,0 +1,6 @@
+.venv/
+--pycache--/
+.env
+.git/
+.ipynb_checkpoints/
+notebook/

@@ -14,7 +14,7 @@ model.load_model(str(MODEL_DIR / "catboost_sleep_stage.cbm"))
 feature_columns = joblib.load(MODEL_DIR / "catboost_feature_columns.pkl")
 
 # Convert numeric predictions into sleep-stage names
-SLEEP_STAGE_MAPPING = {0: "Wake", 1: "Sleep", 2: "Sleep", 3: "Sleep", 5: "REM"}
+SLEEP_STAGE_MAPPING = {0: "Wake", 1: "NREM", 2: "REM"}
 
 
 def predict_sleep_stage(features):
@@ -28,3 +28,6 @@ def predict_sleep_stage(features):
     sleep_stages = [SLEEP_STAGE_MAPPING[prediction] for prediction in predictions]
 
     return sleep_stages
+
+
+print(model.classes_)
