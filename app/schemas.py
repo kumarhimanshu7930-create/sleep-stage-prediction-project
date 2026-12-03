@@ -22,3 +22,4 @@ class SleepPredictionResponse(BaseModel):
     message: str
     total_predictions: int
     predicted_stages: list[str]
+    epochs: list[int]

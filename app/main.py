@@ -116,6 +116,7 @@ def predict(
             message="Sleep stage prediction successful",
             total_predictions=len(predictions),
             predicted_stages=predictions,
+            epochs=[int(epoch) for epoch in features["epoch"]],
         )
 
     except HTTPException:

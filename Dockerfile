@@ -1,21 +1,24 @@
 
-# 1. Get Python environment
+# 1. Python environment
 FROM python:3.12-slim
 
-# 2. Create working directory
-WORKDIR /app
+# 2. Working directory inside backend container
+WORKDIR /api
 
-# 3. Copy requirements file
+# 3. Copy backend requirements
 COPY requirements.txt .
 
-# 4. Install Python libraries
+# 4. Install backend libraries
 RUN pip install --no-cache-dir -r requirements.txt
 
-# 5. Copy remaining project files
-COPY . .
+# 5. Copy backend Python code
+COPY app/ ./app/
 
-# 6. Tell Docker that API uses port 8000
+# 6. Copy trained ML models
+COPY models/ ./models/
+
+# 7. Backend port
 EXPOSE 8000
 
-# 7. Start FastAPI application
+# 8. Start FastAPI
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
